@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="694" height="105" viewBox="0 0 694 105" role="img">
+<title>禾序</title>
+<style>
+  svg { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+  .frame { fill: #fff8fa; stroke: #ead7e0; }
+  .heading { fill: #9d3c65; font-weight: 650; }
+  .body { fill: #29242c; }
+  .muted { fill: #655a66; }
+  .rule { stroke: #ead7e0; }
+  .blue .frame { fill: #f9fbff; stroke: #dbe5f1; }
+  .blue .heading { fill: #2b5b97; }
+  @media (prefers-color-scheme: dark) {
+    .frame { fill: #231a23; stroke: #443142; }
+    .heading { fill: #efa5c4; }
+    .body { fill: #f1e9ef; }
+    .muted { fill: #c6b6c3; }
+    .rule { stroke: #443142; }
+    .blue .frame { fill: #18222f; stroke: #304156; }
+    .blue .heading { fill: #a5cbff; }
+  }
+</style>
+<rect class="frame" x="0.5" y="0.5" width="693" height="104" rx="13"/>
+<path class="heading" d="M23 18h12v14H25a2 2 0 0 0 0 4h10v2H25a4 4 0 0 1-4-4V22a4 4 0 0 1 2-4zm2 2a2 2 0 0 0-2 2v9a4 4 0 0 1 2-1h8V20z"/>
+<text x="45" y="34" font-size="20" class="heading" >禾序</text>
+<text x="674" y="33" font-size="17" class="heading" text-anchor="end">↗</text>
+<text x="21" y="61" font-size="15" class="body" >整理课表与校园服务的 Android 助手。从这里获取安装包与版本说明。</text>
+<text x="21" y="88" font-size="12" class="muted" >Android · 版本发布</text>
+<text x="674" y="88" font-size="12" class="muted" text-anchor="end">★ 0 · Forks 0</text>
+</svg>
