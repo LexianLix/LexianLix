@@ -18,7 +18,7 @@
 <text x="24" y="83" font-size="27" class="mono accent" font-weight="700">21</text>
 <text x="24" y="100" font-size="9.5" class="mono faint" font-weight="600" letter-spacing="1.0">STARS EARNED</text>
 <path class="rule" d="M206 56 V101"/>
-<text x="226" y="83" font-size="27" class="mono ink" font-weight="700">184</text>
+<text x="226" y="83" font-size="27" class="mono ink" font-weight="700">185</text>
 <text x="226" y="100" font-size="9.5" class="mono faint" font-weight="600" letter-spacing="1.0">COMMITS · 1Y</text>
 <path class="rule" d="M24 115 H388"/>
 <text x="24" y="141" font-size="15" class="mono ink" font-weight="650">4</text>
