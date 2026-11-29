@@ -1,23 +1,104 @@
-"""Render the profile README cards using public GitHub data."""
+"""Render editorial-minimal SVG profile cards and sync recent releases in README.md."""
 
+from collections import Counter
+from datetime import datetime
+from html import escape
 import json
 import os
-import re
-from collections import Counter
-from html import escape
-from math import ceil
 from pathlib import Path
+import re
 from urllib.request import Request, urlopen
 
 
-PROFILE = Path(__file__).resolve().parents[1] / "profile"
-PROJECTS = {
-    "manxia": ("漫匣 Manxia", "Flutter 开源漫画阅读器，提供立体书架、", "来源插件和 WebDAV 同步。", "Flutter · Android"),
-    "asteria": ("Asteria", "本地优先的 AI 论文工作台，支持论文发现、", "阅读、翻译与批注。", "桌面应用 · 本地优先"),
-    "hexu-updates": ("禾序", "整理课表与校园服务的 Android 助手。", "从这里获取安装包与版本说明。", "Android · 版本发布"),
+ROOT = Path(__file__).resolve().parents[1]
+PROFILE = ROOT / "profile"
+README = ROOT / "README.md"
+
+RELEASES_START = "<!-- RELEASES:START -->"
+RELEASES_END = "<!-- RELEASES:END -->"
+
+THEMES = {
+    "light": {
+        "bg": "#FBFBFA",
+        "surface2": "#F3F2EE",
+        "border": "#E6E4DF",
+        "rule": "#ECEAE5",
+        "ink": "#18181B",
+        "muted": "#6E6D69",
+        "faint": "#9A9893",
+        "accent": "#B2466A",
+        "accent_soft": "#F6DCE5",
+        "motif_stroke": "#D9D6CE",
+        "pills": {
+            "sakura": ("#F9ECF1", "#9E3B5D"),
+            "slate": ("#ECF3F9", "#2E5A80"),
+            "sage": ("#EEF4EE", "#36633D"),
+        },
+    },
+    "dark": {
+        "bg": "#15171A",
+        "surface2": "#1D2025",
+        "border": "#2C3038",
+        "rule": "#252932",
+        "ink": "#F2F1EC",
+        "muted": "#9E9C96",
+        "faint": "#6E6D68",
+        "accent": "#E792AE",
+        "accent_soft": "#4A2A37",
+        "motif_stroke": "#2E323B",
+        "pills": {
+            "sakura": ("#2E1E26", "#ECA0B9"),
+            "slate": ("#1C2733", "#8BBCE6"),
+            "sage": ("#1C2A20", "#8CC998"),
+        },
+    },
 }
 
-ACCOUNT = """
+FONT_SANS = '-apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'
+FONT_SERIF = 'Georgia, "Songti SC", "STSong", "Noto Serif CJK SC", "Times New Roman", serif'
+FONT_MONO = 'ui-monospace, "SF Mono", "Cascadia Mono", "Consolas", monospace'
+
+FEATURED_PROJECTS = [
+    {
+        "repo": "manxia",
+        "index": "01",
+        "title": "Manxia · 漫匣",
+        "tag": "OPEN SOURCE",
+        "pill": "sakura",
+        "line1": "以实体书质感为核心的 Flutter 开源漫画阅读器，",
+        "line2": "支持立体书架、插件源扩展与 WebDAV 同步。",
+        "stack": "Flutter  ·  Dart  ·  Android  ·  MIT",
+        "layout": "featured",
+        "icon": "book",
+    },
+    {
+        "repo": "asteria",
+        "index": "02",
+        "title": "Asteria",
+        "tag": "LOCAL-FIRST AI",
+        "pill": "slate",
+        "line1": "本地优先的 AI 论文工作台，集文献发现、",
+        "line2": "PDF 阅读、智能翻译与批注于一体。",
+        "stack": "Python · Desktop",
+        "layout": "compact",
+        "icon": "star",
+    },
+    {
+        "repo": "hexu-updates",
+        "index": "03",
+        "title": "Hexu · 禾序",
+        "tag": "CAMPUS ASSISTANT",
+        "pill": "sage",
+        "line1": "面向南财学生的校园助手 Android 发布仓，",
+        "line2": "整合课表、校园服务与学习资料。",
+        "stack": "Flutter · Android",
+        "homepage_label": "myhexu.xyz",
+        "layout": "compact",
+        "icon": "grid",
+    },
+]
+
+ACCOUNT_QUERY = """
 query($login: String!, $after: String) {
   user(login: $login) {
     pullRequests(first: 1) { totalCount }
@@ -31,6 +112,14 @@ query($login: String!, $after: String) {
         isFork
         stargazerCount
         forkCount
+        latestRelease {
+          tagName
+          name
+          publishedAt
+          url
+          description
+          isDraft
+        }
         languages(first: 100, orderBy: {field: SIZE, direction: DESC}) {
           edges { size node { name color } }
         }
@@ -40,35 +129,19 @@ query($login: String!, $after: String) {
 }
 """
 
-STYLES = """
-  svg { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; }
-  .frame { fill: #fff8fa; stroke: #ead7e0; }
-  .heading { fill: #9d3c65; font-weight: 650; }
-  .body { fill: #29242c; }
-  .muted { fill: #655a66; }
-  .rule { stroke: #ead7e0; }
-  .blue .frame { fill: #f9fbff; stroke: #dbe5f1; }
-  .blue .heading { fill: #2b5b97; }
-  @media (prefers-color-scheme: dark) {
-    .frame { fill: #231a23; stroke: #443142; }
-    .heading { fill: #efa5c4; }
-    .body { fill: #f1e9ef; }
-    .muted { fill: #c6b6c3; }
-    .rule { stroke: #443142; }
-    .blue .frame { fill: #18222f; stroke: #304156; }
-    .blue .heading { fill: #a5cbff; }
-  }
-"""
 
-
-def fetch_account(login, token):
+def fetch_account(login: str, token: str):
     variables = {"login": login, "after": None}
     repositories = []
     while True:
         request = Request(
             "https://api.github.com/graphql",
-            data=json.dumps({"query": ACCOUNT, "variables": variables}).encode(),
-            headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+            data=json.dumps({"query": ACCOUNT_QUERY, "variables": variables}).encode(),
+            headers={
+                "Authorization": f"Bearer {token}",
+                "Content-Type": "application/json",
+                "User-Agent": "LexianLix-Profile-Cards",
+            },
         )
         with urlopen(request, timeout=25) as response:
             result = json.load(response)
@@ -83,115 +156,345 @@ def fetch_account(login, token):
         variables["after"] = page["pageInfo"]["endCursor"]
 
 
-def label(value, x, y, size, style="body", extra=""):
-    return f'<text x="{x}" y="{y}" font-size="{size}" class="{style}" {extra}>{escape(str(value))}</text>'
-
-
-def card(width, height, title, contents, blue=False):
-    theme = ' class="blue"' if blue else ""
+def svg_wrap(width: int, height: int, title: str, theme: dict, body: list[str]) -> str:
+    styles = f"""
+  .sans {{ font-family: {FONT_SANS}; }}
+  .serif {{ font-family: {FONT_SERIF}; }}
+  .mono {{ font-family: {FONT_MONO}; }}
+  .card {{ fill: {theme["bg"]}; stroke: {theme["border"]}; stroke-width: 1; }}
+  .rule {{ stroke: {theme["rule"]}; stroke-width: 1; }}
+  .ink {{ fill: {theme["ink"]}; }}
+  .muted {{ fill: {theme["muted"]}; }}
+  .faint {{ fill: {theme["faint"]}; }}
+  .accent {{ fill: {theme["accent"]}; }}
+"""
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
-        f'viewBox="0 0 {width} {height}"{theme} role="img">\n'
-        f'<title>{escape(title)}</title>\n<style>{STYLES}</style>\n'
-        f'<rect class="frame" x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="13"/>\n'
-        + "\n".join(contents)
+        f'viewBox="0 0 {width} {height}" role="img" aria-label="{escape(title)}">\n'
+        f"<title>{escape(title)}</title>\n"
+        f"<style>{styles}</style>\n"
+        + "\n".join(body)
         + "\n</svg>\n"
     )
 
 
-def stats_card(values):
-    title = "GitHub Stats"
-    contents = [label(title, 20, 32, 19, "heading")]
-    contents.append(label("PUBLIC ACTIVITY", 370, 30, 10, "muted", 'text-anchor="end" letter-spacing="1"'))
-    for index, (name, count) in enumerate(values):
-        y = 59 + index * 23
-        contents.append(label(name, 20, y, 13))
-        contents.append(label(f"{count:,}", 370, y, 15, "heading", 'text-anchor="end"'))
-        if index < len(values) - 1:
-            contents.append(f'<path class="rule" d="M20 {y + 8}H370"/>')
-    return card(390, 170, title, contents)
+def text_el(value, x, y, size, cls="sans ink", weight="", anchor="", spacing="") -> str:
+    attrs = [f'x="{x}"', f'y="{y}"', f'font-size="{size}"', f'class="{cls}"']
+    if weight:
+        attrs.append(f'font-weight="{weight}"')
+    if anchor:
+        attrs.append(f'text-anchor="{anchor}"')
+    if spacing:
+        attrs.append(f'letter-spacing="{spacing}"')
+    return f'<text {" ".join(attrs)}>{escape(str(value))}</text>'
 
 
-def language_card(sizes, colors, width=298):
-    title = "Most Used Languages"
-    contents = [label(title, 19, 32, 19, "heading")]
-    total = sum(sizes.values())
-    if not total:
-        contents.append(label("No public language data yet.", 19, 68, 13, "muted"))
-        return card(width, 170, title, contents, blue=True)
-
-    top = sizes.most_common(6)
-    if len(sizes) > len(top):
-        top.append(("Other", total - sum(size for _, size in top)))
-
-    bar_width = width - 38
-    contents.append(f'<defs><clipPath id="bar"><rect x="19" y="49" width="{bar_width}" height="8" rx="4"/></clipPath></defs>')
-    x = 19
-    rows = ceil(len(top) / 2)
-    column_width = (width - 30) // 2
-    for index, (name, size) in enumerate(top):
-        color = colors.get(name) or "#8b8fa4"
-        if not re.fullmatch(r"#[0-9a-fA-F]{6}", color):
-            color = "#8b8fa4"
-        segment = bar_width * size / total
-        contents.append(f'<rect x="{x:.3f}" y="49" width="{segment:.3f}" height="8" fill="{color}" clip-path="url(#bar)"/>')
-        x += segment
-
-        column, row = divmod(index, rows)
-        left, y = 19 + column_width * column, 81 + 19 * row
-        short_name = name if len(name) <= 12 else name[:11] + "…"
-        contents.append(f'<circle cx="{left + 4}" cy="{y - 4}" r="4" fill="{color}"/>')
-        contents.append(label(short_name, left + 13, y, 11.5))
-        contents.append(label(f"{size / total:.1%}", left + column_width - 9, y, 11.5, "muted", 'text-anchor="end"'))
-    contents.append(label("Original public repositories · by code bytes", 19, 157, 10.5, "muted"))
-    return card(width, 170, title, contents, blue=True)
-
-
-def overview_card(values, sizes, colors, mobile=False):
-    width, height = (390, 350) if mobile else (694, 170)
-    x, y = (0, 180) if mobile else (396, 0)
-    languages = language_card(sizes, colors, width=390 if mobile else 298)
+def pill_el(label_text: str, x: float, y: float, palette: tuple[str, str], width: int) -> str:
+    bg, fg = palette
+    cx = x + width / 2
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
-        f'viewBox="0 0 {width} {height}">\n'
-        + stats_card(values)
-        + f'<g transform="translate({x} {y})">\n{languages}</g>\n</svg>\n'
+        f'<rect x="{x}" y="{y}" width="{width}" height="21" rx="10.5" fill="{bg}"/>\n'
+        f'<text x="{cx:.1f}" y="{y + 13.8:.1f}" font-size="9.5" font-weight="600" '
+        f'letter-spacing="0.8" text-anchor="middle" class="mono" fill="{fg}">'
+        f"{escape(label_text)}</text>"
     )
 
 
-def project_card(project, stars, forks, mobile=False):
-    title, first_line, second_line, category = project
-    width, height = (356, 126) if mobile else (694, 105)
-    contents = [
-        '<path class="heading" d="M23 18h12v14H25a2 2 0 0 0 0 4h10v2H25a4 4 0 0 1-4-4V22a4 4 0 0 1 2-4zm2 2a2 2 0 0 0-2 2v9a4 4 0 0 1 2-1h8V20z"/>',
-        label(title, 45, 34, 20, "heading"),
-        label("↗", width - 20, 33, 17, "heading", 'text-anchor="end"'),
-        label(first_line if mobile else first_line + second_line, 21, 61, 15),
+def project_icon(kind: str, x: int, y: int, stroke_color: str, accent_color: str) -> str:
+    if kind == "book":
+        return (
+            f'<g transform="translate({x} {y})" fill="none" stroke="{stroke_color}" '
+            f'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'
+            f'<path d="M2.5 3.5h6.5a2 2 0 0 1 2 2v11.5a1.5 1.5 0 0 0-1.5-1.5H2.5z"/>'
+            f'<path d="M17.5 3.5H11a2 2 0 0 0-2 2v11.5a1.5 1.5 0 0 1 1.5-1.5h7z"/>'
+            f'<circle cx="14.2" cy="8.2" r="1.4" fill="{accent_color}" stroke="none"/>'
+            f"</g>"
+        )
+    if kind == "star":
+        return (
+            f'<g transform="translate({x} {y})" fill="none" stroke="{stroke_color}" '
+            f'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'
+            f'<path d="M9.5 1.8l1.9 5.3 5.3 1.9-5.3 1.9-1.9 5.3-1.9-5.3-5.3-1.9 5.3-1.9z"/>'
+            f'<circle cx="9.5" cy="9" r="1.4" fill="{accent_color}" stroke="none"/>'
+            f"</g>"
+        )
+    return (
+        f'<g transform="translate({x} {y})" fill="none" stroke="{stroke_color}" '
+        f'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'
+        f'<rect x="2.2" y="2.2" width="6.2" height="6.2" rx="1.4"/>'
+        f'<rect x="10.6" y="2.2" width="6.2" height="6.2" rx="1.4" stroke="{accent_color}"/>'
+        f'<rect x="2.2" y="10.6" width="6.2" height="6.2" rx="1.4"/>'
+        f'<rect x="10.6" y="10.6" width="6.2" height="6.2" rx="1.4"/>'
+        f"</g>"
+    )
+
+
+def hero_card(total_stars: int, active_count: int, theme: dict) -> str:
+    w, h = 840, 158
+    motif = f"""
+  <g transform="translate(758 76)" fill="none">
+    <circle cx="0" cy="0" r="33" stroke="{theme["motif_stroke"]}" stroke-width="1" stroke-dasharray="2.5 3.5"/>
+    <circle cx="0" cy="0" r="20" stroke="{theme["motif_stroke"]}" stroke-width="1"/>
+    <path d="M0 -28V28M-28 0H28" stroke="{theme["motif_stroke"]}" stroke-width="0.9"/>
+    <path d="M0 -15 C4 -7.5 11 -4 15 0 C11 4 4 7.5 0 15 C-4 7.5 -11 4 -15 0 C-11 -4 -4 -7.5 0 -15 Z"
+          fill="{theme["accent_soft"]}" stroke="{theme["accent"]}" stroke-width="1.2"/>
+    <circle cx="0" cy="0" r="2.6" fill="{theme["accent"]}"/>
+  </g>"""
+    body = [
+        f'<rect class="card" x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="12"/>',
+        motif,
+        text_el("LEXIAN  /  NANJING, CHINA", 28, 31, 10.5, "mono faint", "600", spacing="1.4"),
+        f'<circle cx="624" cy="27.5" r="3" fill="{theme["accent"]}"/>',
+        text_el("ANDROID  ·  LOCAL-FIRST AI", 812, 31, 10.5, "mono muted", "500", "end", "1.0"),
+        text_el("Beyond the known.", 28, 72, 31, "serif ink", "700", spacing="-0.4"),
+        text_el(
+            "专注于实体质感 Android 应用与本地优先 AI 工具，当前持续维护漫匣、Asteria 与禾序。",
+            28,
+            99,
+            13.8,
+            "sans muted",
+        ),
+        f'<path class="rule" d="M28 119 H812"/>',
+        text_el("FOCUS", 28, 140, 10, "mono faint", "600", spacing="1.2"),
+        text_el("Flutter / Dart   ·   Python   ·   Android   ·   Desktop", 84, 140, 11.5, "mono muted"),
+        text_el(
+            f"{active_count} FEATURED PROJECTS  ·  {total_stars:,} STARS",
+            812,
+            140,
+            10.5,
+            "mono faint",
+            "600",
+            "end",
+            "0.8",
+        ),
     ]
-    if mobile:
-        contents.append(label(second_line, 21, 82, 15))
-    contents.append(label(category, 21, height - 17, 12, "muted"))
-    contents.append(label(f"★ {stars:,} · Forks {forks:,}", width - 20, height - 17, 12, "muted", 'text-anchor="end"'))
-    return card(width, height, title, contents)
+    return svg_wrap(w, h, "Lexian — Editorial GitHub Profile", theme, body)
 
 
-def render_cards(values, sizes, colors, repositories):
-    cards = {
-        "overview.svg": overview_card(values, sizes, colors),
-        "overview-mobile.svg": overview_card(values, sizes, colors, mobile=True),
-    }
-    for name, project in PROJECTS.items():
-        stars, forks = repositories[name]
-        cards[f"{name}.svg"] = project_card(project, stars, forks)
-        cards[f"{name}-mobile.svg"] = project_card(project, stars, forks, mobile=True)
-    for filename, svg in cards.items():
+def featured_project_card(project: dict, repo_data: dict, theme: dict) -> str:
+    w, h = 840, 148
+    stars = repo_data["stars"]
+    forks = repo_data["forks"]
+    tag = repo_data["release_tag"] or "—"
+    pill_palette = theme["pills"][project["pill"]]
+
+    body = [
+        f'<rect class="card" x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="12"/>',
+        text_el(project["index"], 28, 37, 11, "mono faint", "600", spacing="0.8"),
+        project_icon(project["icon"], 52, 22, theme["ink"], theme["accent"]),
+        text_el(project["title"], 82, 38, 19, "sans ink", "650"),
+        pill_el(project["tag"], 226, 20, pill_palette, 100),
+        text_el(project["line1"], 28, 73, 14, "sans muted"),
+        text_el(project["line2"], 28, 95, 14, "sans muted"),
+        text_el(project["stack"], 28, 127, 11.5, "mono faint"),
+        f'<path class="rule" d="M612 22 V126"/>',
+        text_el("↗", 812, 36, 16, "sans accent", "500", "end"),
+        text_el("STARS", 636, 44, 9.5, "mono faint", "600", spacing="1.1"),
+        text_el(f"{stars:,}", 636, 77, 26, "mono accent", "700"),
+        text_el("FORKS", 726, 44, 9.5, "mono faint", "600", spacing="1.1"),
+        text_el(f"{forks:,}", 726, 77, 26, "mono ink", "700"),
+        f'<path class="rule" d="M636 96 H812"/>',
+        text_el("LATEST", 636, 123, 9.5, "mono faint", "600", spacing="1.1"),
+        text_el(tag, 812, 123, 12.5, "mono ink", "600", "end"),
+    ]
+    return svg_wrap(w, h, project["title"], theme, body)
+
+
+def compact_project_card(project: dict, repo_data: dict, theme: dict) -> str:
+    w, h = 412, 180
+    stars = repo_data["stars"]
+    tag = repo_data["release_tag"] or "—"
+    pill_palette = theme["pills"][project["pill"]]
+    pill_width = 114 if len(project["tag"]) <= 14 else 130
+
+    if stars > 0:
+        right_meta = f"{tag}  ·  ★ {stars:,}"
+    elif project.get("homepage_label"):
+        right_meta = f"{tag}  ·  {project['homepage_label']}"
+    else:
+        right_meta = tag
+
+    body = [
+        f'<rect class="card" x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="12"/>',
+        text_el(project["index"], 24, 34, 11, "mono faint", "600", spacing="0.8"),
+        project_icon(project["icon"], 46, 20, theme["ink"], pill_palette[1]),
+        text_el(project["title"], 73, 35, 18, "sans ink", "650"),
+        text_el("↗", 388, 34, 15, "sans muted", "500", "end"),
+        pill_el(project["tag"], 24, 49, pill_palette, pill_width),
+        text_el(project["line1"], 24, 95, 13.5, "sans muted"),
+        text_el(project["line2"], 24, 117, 13.5, "sans muted"),
+        f'<path class="rule" d="M24 139 H388"/>',
+        text_el(project["stack"], 24, 160, 11.5, "mono faint"),
+        text_el(right_meta, 388, 160, 11.5, "mono muted", "600", "end"),
+    ]
+    return svg_wrap(w, h, project["title"], theme, body)
+
+
+def overview_card(metrics: dict, sizes: Counter, colors: dict, theme: dict) -> str:
+    w, h = 840, 176
+    panel_w = 412
+    right_x = 428
+
+    body = [
+        # Left panel: Activity
+        f'<rect class="card" x="0.5" y="0.5" width="{panel_w - 1}" height="{h - 1}" rx="12"/>',
+        text_el("Activity", 24, 31, 15, "sans ink", "650"),
+        text_el("PAST 12 MONTHS", 388, 30, 9.5, "mono faint", "600", "end", "1.1"),
+        f'<path class="rule" d="M24 44 H388"/>',
+        text_el(f'{metrics["stars"]:,}', 24, 83, 27, "mono accent", "700"),
+        text_el("STARS EARNED", 24, 100, 9.5, "mono faint", "600", spacing="1.0"),
+        f'<path class="rule" d="M206 56 V101"/>',
+        text_el(f'{metrics["commits"]:,}', 226, 83, 27, "mono ink", "700"),
+        text_el("COMMITS · 1Y", 226, 100, 9.5, "mono faint", "600", spacing="1.0"),
+        f'<path class="rule" d="M24 115 H388"/>',
+        text_el(f'{metrics["prs"]:,}', 24, 141, 15, "mono ink", "650"),
+        text_el("PULL REQUESTS", 24, 156, 9, "mono faint", "600", spacing="0.8"),
+        text_el(f'{metrics["issues"]:,}', 154, 141, 15, "mono ink", "650"),
+        text_el("ISSUES OPENED", 154, 156, 9, "mono faint", "600", spacing="0.8"),
+        text_el(f'{metrics["repos"]:,}', 280, 141, 15, "mono ink", "650"),
+        text_el("REPOSITORIES", 280, 156, 9, "mono faint", "600", spacing="0.8"),
+        # Right panel: Languages
+        f'<g transform="translate({right_x} 0)">',
+        f'<rect class="card" x="0.5" y="0.5" width="{panel_w - 1}" height="{h - 1}" rx="12"/>',
+        text_el("Languages", 24, 31, 15, "sans ink", "650"),
+        text_el("ORIGINAL PUBLIC REPOS", 388, 30, 9.5, "mono faint", "600", "end", "1.1"),
+        f'<path class="rule" d="M24 44 H388"/>',
+    ]
+
+    total = sum(sizes.values())
+    if not total:
+        body.append(text_el("No public language data yet.", 24, 84, 13, "sans muted"))
+    else:
+        top = sizes.most_common(5)
+        if len(sizes) > len(top):
+            top.append(("Other", total - sum(size for _, size in top)))
+
+        bar_w = 364.0
+        body.append(
+            '<defs><clipPath id="lang-bar"><rect x="24" y="57" width="364" height="8" rx="4"/></clipPath></defs>'
+        )
+        body.append(f'<rect x="24" y="57" width="364" height="8" rx="4" fill="{theme["surface2"]}"/>')
+
+        cursor = 24.0
+        for idx, (name, size) in enumerate(top):
+            color = colors.get(name) or "#8E8D88"
+            if not re.fullmatch(r"#[0-9a-fA-F]{6}", color):
+                color = "#8E8D88"
+            seg_w = bar_w * size / total
+            body.append(
+                f'<rect x="{cursor:.3f}" y="57" width="{max(seg_w, 1.0):.3f}" height="8" '
+                f'fill="{color}" clip-path="url(#lang-bar)"/>'
+            )
+            cursor += seg_w
+
+            col, row = divmod(idx, 3)
+            lx = 24 + col * 194
+            ly = 89 + row * 22
+            short_name = name if len(name) <= 13 else name[:12] + "…"
+            body.append(f'<rect x="{lx}" y="{ly - 7.5}" width="7.5" height="7.5" rx="2" fill="{color}"/>')
+            body.append(text_el(short_name, lx + 14, ly, 12, "sans ink", "500"))
+            body.append(text_el(f"{size / total:.1%}", lx + 170, ly, 11.5, "mono muted", "500", "end"))
+
+        body.append(
+            text_el("Measured by code bytes  ·  Auto-synced daily", 24, 158, 9.5, "mono faint", spacing="0.4")
+        )
+
+    body.append("</g>")
+    return svg_wrap(w, h, "GitHub Activity and Languages", theme, body)
+
+
+def extract_release_summary(body: str) -> str:
+    if not body:
+        return "查看完整版本说明与安装包"
+    for raw_line in body.splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#"):
+            continue
+        line = re.sub(r"^[-*•]\s+", "", line)
+        line = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", line)
+        line = re.sub(r"[`*_]", "", line).strip()
+        if not line:
+            continue
+        line = line.rstrip("。.;；")
+        if len(line) > 42:
+            line = line[:41].rstrip("，、, ") + "…"
+        return line
+    return "查看完整版本说明与安装包"
+
+
+def format_releases_markdown(repo_lookup: dict) -> str:
+    items = []
+    for project in FEATURED_PROJECTS:
+        info = repo_lookup.get(project["repo"], {})
+        release = info.get("release")
+        if not release or release.get("isDraft") or not release.get("publishedAt"):
+            continue
+        published = datetime.fromisoformat(release["publishedAt"].replace("Z", "+00:00"))
+        date_str = published.strftime("%Y-%m-%d")
+        tag = release["tagName"]
+        url = release["url"]
+        summary = extract_release_summary(release.get("description") or "")
+        items.append((published, date_str, project["title"], tag, url, summary))
+
+    items.sort(key=lambda item: item[0], reverse=True)
+    if not items:
+        return "_暂无公开发布记录。_"
+
+    lines = [
+        "| Date | Project | Version | Highlights |",
+        "| :--- | :--- | :--- | :--- |",
+    ]
+    for _, date_str, title, tag, url, summary in items:
+        safe_summary = summary.replace("|", "\\|")
+        lines.append(f"| `{date_str}` | **{title}** | [`{tag}`]({url}) | {safe_summary} |")
+    return "\n".join(lines)
+
+
+def update_readme_releases(releases_md: str):
+    if not README.exists():
+        return
+    content = README.read_text(encoding="utf-8")
+    pattern = re.compile(
+        re.escape(RELEASES_START) + r".*?" + re.escape(RELEASES_END),
+        re.DOTALL,
+    )
+    replacement = f"{RELEASES_START}\n{releases_md}\n{RELEASES_END}"
+    if pattern.search(content):
+        updated = pattern.sub(replacement, content, count=1)
+        if updated != content:
+            README.write_text(updated, encoding="utf-8", newline="\n")
+
+
+def render_all(metrics: dict, sizes: Counter, colors: dict, repo_lookup: dict):
+    PROFILE.mkdir(parents=True, exist_ok=True)
+    generated = {}
+    for mode, theme in THEMES.items():
+        generated[f"hero-{mode}.svg"] = hero_card(metrics["stars"], len(FEATURED_PROJECTS), theme)
+        generated[f"overview-{mode}.svg"] = overview_card(metrics, sizes, colors, theme)
+        for project in FEATURED_PROJECTS:
+            repo_data = repo_lookup[project["repo"]]
+            if project["layout"] == "featured":
+                svg = featured_project_card(project, repo_data, theme)
+            else:
+                svg = compact_project_card(project, repo_data, theme)
+            generated[f"project-{project['repo']}-{mode}.svg"] = svg
+
+    for filename, svg in generated.items():
         (PROFILE / filename).write_text(svg, encoding="utf-8", newline="\n")
+
+    # Remove obsolete SVG artifacts from previous layouts.
+    for existing in PROFILE.glob("*.svg"):
+        if existing.name not in generated:
+            existing.unlink()
+
+    update_readme_releases(format_releases_markdown(repo_lookup))
 
 
 def main():
     login = os.environ["PROFILE_LOGIN"]
     account, repositories = fetch_account(login, os.environ["GH_TOKEN"])
     originals = [repo for repo in repositories if not repo["isFork"]]
+
     sizes, colors = Counter(), {}
     for repo in originals:
         if repo["name"].casefold() == login.casefold():
@@ -201,15 +504,32 @@ def main():
             sizes[language["name"]] += entry["size"]
             colors[language["name"]] = language["color"]
 
-    values = [
-        ("Stars earned", sum(repo["stargazerCount"] for repo in originals)),
-        ("Commits · past year", account["contributionsCollection"]["totalCommitContributions"]),
-        ("Pull requests", account["pullRequests"]["totalCount"]),
-        ("Issues opened", account["issues"]["totalCount"]),
-        ("Repositories contributed to", account["repositoriesContributedTo"]["totalCount"]),
-    ]
-    projects = {repo["name"]: (repo["stargazerCount"], repo["forkCount"]) for repo in repositories}
-    render_cards(values, sizes, colors, projects)
+    metrics = {
+        "stars": sum(repo["stargazerCount"] for repo in originals),
+        "commits": account["contributionsCollection"]["totalCommitContributions"],
+        "prs": account["pullRequests"]["totalCount"],
+        "issues": account["issues"]["totalCount"],
+        "repos": account["repositoriesContributedTo"]["totalCount"],
+    }
+
+    repo_lookup = {}
+    for repo in repositories:
+        rel = repo.get("latestRelease")
+        rel_tag = rel["tagName"] if rel and not rel.get("isDraft") else None
+        repo_lookup[repo["name"]] = {
+            "stars": repo["stargazerCount"],
+            "forks": repo["forkCount"],
+            "release_tag": rel_tag,
+            "release": rel,
+        }
+
+    for project in FEATURED_PROJECTS:
+        repo_lookup.setdefault(
+            project["repo"],
+            {"stars": 0, "forks": 0, "release_tag": None, "release": None},
+        )
+
+    render_all(metrics, sizes, colors, repo_lookup)
 
 
 if __name__ == "__main__":

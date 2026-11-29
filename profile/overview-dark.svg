@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="176" viewBox="0 0 840 176" role="img" aria-label="GitHub Activity and Languages">
+<title>GitHub Activity and Languages</title>
+<style>
+  .sans { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+  .serif { font-family: Georgia, "Songti SC", "STSong", "Noto Serif CJK SC", "Times New Roman", serif; }
+  .mono { font-family: ui-monospace, "SF Mono", "Cascadia Mono", "Consolas", monospace; }
+  .card { fill: #15171A; stroke: #2C3038; stroke-width: 1; }
+  .rule { stroke: #252932; stroke-width: 1; }
+  .ink { fill: #F2F1EC; }
+  .muted { fill: #9E9C96; }
+  .faint { fill: #6E6D68; }
+  .accent { fill: #E792AE; }
+</style>
+<rect class="card" x="0.5" y="0.5" width="411" height="175" rx="12"/>
+<text x="24" y="31" font-size="15" class="sans ink" font-weight="650">Activity</text>
+<text x="388" y="30" font-size="9.5" class="mono faint" font-weight="600" text-anchor="end" letter-spacing="1.1">PAST 12 MONTHS</text>
+<path class="rule" d="M24 44 H388"/>
+<text x="24" y="83" font-size="27" class="mono accent" font-weight="700">21</text>
+<text x="24" y="100" font-size="9.5" class="mono faint" font-weight="600" letter-spacing="1.0">STARS EARNED</text>
+<path class="rule" d="M206 56 V101"/>
+<text x="226" y="83" font-size="27" class="mono ink" font-weight="700">184</text>
+<text x="226" y="100" font-size="9.5" class="mono faint" font-weight="600" letter-spacing="1.0">COMMITS · 1Y</text>
+<path class="rule" d="M24 115 H388"/>
+<text x="24" y="141" font-size="15" class="mono ink" font-weight="650">4</text>
+<text x="24" y="156" font-size="9" class="mono faint" font-weight="600" letter-spacing="0.8">PULL REQUESTS</text>
+<text x="154" y="141" font-size="15" class="mono ink" font-weight="650">6</text>
+<text x="154" y="156" font-size="9" class="mono faint" font-weight="600" letter-spacing="0.8">ISSUES OPENED</text>
+<text x="280" y="141" font-size="15" class="mono ink" font-weight="650">15</text>
+<text x="280" y="156" font-size="9" class="mono faint" font-weight="600" letter-spacing="0.8">REPOSITORIES</text>
+<g transform="translate(428 0)">
+<rect class="card" x="0.5" y="0.5" width="411" height="175" rx="12"/>
+<text x="24" y="31" font-size="15" class="sans ink" font-weight="650">Languages</text>
+<text x="388" y="30" font-size="9.5" class="mono faint" font-weight="600" text-anchor="end" letter-spacing="1.1">ORIGINAL PUBLIC REPOS</text>
+<path class="rule" d="M24 44 H388"/>
+<defs><clipPath id="lang-bar"><rect x="24" y="57" width="364" height="8" rx="4"/></clipPath></defs>
+<rect x="24" y="57" width="364" height="8" rx="4" fill="#1D2025"/>
+<rect x="24.000" y="57" width="219.055" height="8" fill="#00B4AB" clip-path="url(#lang-bar)"/>
+<rect x="24" y="81.5" width="7.5" height="7.5" rx="2" fill="#00B4AB"/>
+<text x="38" y="89" font-size="12" class="sans ink" font-weight="500">Dart</text>
+<text x="194" y="89" font-size="11.5" class="mono muted" font-weight="500" text-anchor="end">60.2%</text>
+<rect x="243.055" y="57" width="102.011" height="8" fill="#3572A5" clip-path="url(#lang-bar)"/>
+<rect x="24" y="103.5" width="7.5" height="7.5" rx="2" fill="#3572A5"/>
+<text x="38" y="111" font-size="12" class="sans ink" font-weight="500">Python</text>
+<text x="194" y="111" font-size="11.5" class="mono muted" font-weight="500" text-anchor="end">28.0%</text>
+<rect x="345.066" y="57" width="33.678" height="8" fill="#f1e05a" clip-path="url(#lang-bar)"/>
+<rect x="24" y="125.5" width="7.5" height="7.5" rx="2" fill="#f1e05a"/>
+<text x="38" y="133" font-size="12" class="sans ink" font-weight="500">JavaScript</text>
+<text x="194" y="133" font-size="11.5" class="mono muted" font-weight="500" text-anchor="end">9.3%</text>
+<rect x="378.744" y="57" width="3.276" height="8" fill="#A97BFF" clip-path="url(#lang-bar)"/>
+<rect x="218" y="81.5" width="7.5" height="7.5" rx="2" fill="#A97BFF"/>
+<text x="232" y="89" font-size="12" class="sans ink" font-weight="500">Kotlin</text>
+<text x="388" y="89" font-size="11.5" class="mono muted" font-weight="500" text-anchor="end">0.9%</text>
+<rect x="382.020" y="57" width="2.319" height="8" fill="#e34c26" clip-path="url(#lang-bar)"/>
+<rect x="218" y="103.5" width="7.5" height="7.5" rx="2" fill="#e34c26"/>
+<text x="232" y="111" font-size="12" class="sans ink" font-weight="500">HTML</text>
+<text x="388" y="111" font-size="11.5" class="mono muted" font-weight="500" text-anchor="end">0.6%</text>
+<rect x="384.340" y="57" width="3.660" height="8" fill="#8E8D88" clip-path="url(#lang-bar)"/>
+<rect x="218" y="125.5" width="7.5" height="7.5" rx="2" fill="#8E8D88"/>
+<text x="232" y="133" font-size="12" class="sans ink" font-weight="500">Other</text>
+<text x="388" y="133" font-size="11.5" class="mono muted" font-weight="500" text-anchor="end">1.0%</text>
+<text x="24" y="158" font-size="9.5" class="mono faint" letter-spacing="0.4">Measured by code bytes  ·  Auto-synced daily</text>
+</g>
+</svg>

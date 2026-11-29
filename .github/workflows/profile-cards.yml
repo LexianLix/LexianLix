@@ -23,14 +23,14 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: Render cards from the GitHub API
+      - name: Render profile cards and releases
         env:
           GH_TOKEN: ${{ github.token }}
           PROFILE_LOGIN: ${{ github.repository_owner }}
         run: python3 scripts/profile_cards.py
-      - name: Publish changed cards
+      - name: Publish updates
         run: |
-          git add profile/*.svg
+          git add profile README.md
           if git diff --cached --quiet; then
             exit 0
           fi

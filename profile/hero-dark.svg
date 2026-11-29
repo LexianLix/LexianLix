@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="158" viewBox="0 0 840 158" role="img" aria-label="Lexian — Editorial GitHub Profile">
+<title>Lexian — Editorial GitHub Profile</title>
+<style>
+  .sans { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+  .serif { font-family: Georgia, "Songti SC", "STSong", "Noto Serif CJK SC", "Times New Roman", serif; }
+  .mono { font-family: ui-monospace, "SF Mono", "Cascadia Mono", "Consolas", monospace; }
+  .card { fill: #15171A; stroke: #2C3038; stroke-width: 1; }
+  .rule { stroke: #252932; stroke-width: 1; }
+  .ink { fill: #F2F1EC; }
+  .muted { fill: #9E9C96; }
+  .faint { fill: #6E6D68; }
+  .accent { fill: #E792AE; }
+</style>
+<rect class="card" x="0.5" y="0.5" width="839" height="157" rx="12"/>
+
+  <g transform="translate(758 76)" fill="none">
+    <circle cx="0" cy="0" r="33" stroke="#2E323B" stroke-width="1" stroke-dasharray="2.5 3.5"/>
+    <circle cx="0" cy="0" r="20" stroke="#2E323B" stroke-width="1"/>
+    <path d="M0 -28V28M-28 0H28" stroke="#2E323B" stroke-width="0.9"/>
+    <path d="M0 -15 C4 -7.5 11 -4 15 0 C11 4 4 7.5 0 15 C-4 7.5 -11 4 -15 0 C-11 -4 -4 -7.5 0 -15 Z"
+          fill="#4A2A37" stroke="#E792AE" stroke-width="1.2"/>
+    <circle cx="0" cy="0" r="2.6" fill="#E792AE"/>
+  </g>
+<text x="28" y="31" font-size="10.5" class="mono faint" font-weight="600" letter-spacing="1.4">LEXIAN  /  NANJING, CHINA</text>
+<circle cx="624" cy="27.5" r="3" fill="#E792AE"/>
+<text x="812" y="31" font-size="10.5" class="mono muted" font-weight="500" text-anchor="end" letter-spacing="1.0">ANDROID  ·  LOCAL-FIRST AI</text>
+<text x="28" y="72" font-size="31" class="serif ink" font-weight="700" letter-spacing="-0.4">Beyond the known.</text>
+<text x="28" y="99" font-size="13.8" class="sans muted">专注于实体质感 Android 应用与本地优先 AI 工具，当前持续维护漫匣、Asteria 与禾序。</text>
+<path class="rule" d="M28 119 H812"/>
+<text x="28" y="140" font-size="10" class="mono faint" font-weight="600" letter-spacing="1.2">FOCUS</text>
+<text x="84" y="140" font-size="11.5" class="mono muted">Flutter / Dart   ·   Python   ·   Android   ·   Desktop</text>
+<text x="812" y="140" font-size="10.5" class="mono faint" font-weight="600" text-anchor="end" letter-spacing="0.8">3 FEATURED PROJECTS  ·  21 STARS</text>
+</svg>
