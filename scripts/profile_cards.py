@@ -416,8 +416,8 @@ def extract_release_summary(body: str) -> str:
         if not line:
             continue
         line = line.rstrip("。.;；")
-        if len(line) > 42:
-            line = line[:41].rstrip("，、, ") + "…"
+        if len(line) > 32:
+            line = line[:31].rstrip("，、, ") + "…"
         return line
     return "查看完整版本说明与安装包"
 
@@ -440,13 +440,9 @@ def format_releases_markdown(repo_lookup: dict) -> str:
     if not items:
         return "_暂无公开发布记录。_"
 
-    lines = [
-        "| Date | Project | Version | Highlights |",
-        "| :--- | :--- | :--- | :--- |",
-    ]
+    lines = []
     for _, date_str, title, tag, url, summary in items:
-        safe_summary = summary.replace("|", "\\|")
-        lines.append(f"| `{date_str}` | **{title}** | [`{tag}`]({url}) | {safe_summary} |")
+        lines.append(f"- `{date_str}` · **{title}** [`{tag}`]({url}) — {summary}")
     return "\n".join(lines)
 
 
