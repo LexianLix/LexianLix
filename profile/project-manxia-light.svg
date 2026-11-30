@@ -28,5 +28,5 @@
 <text x="726" y="77" font-size="26" class="mono ink" font-weight="700">2</text>
 <path class="rule" d="M636 96 H812"/>
 <text x="636" y="123" font-size="9.5" class="mono faint" font-weight="600" letter-spacing="1.1">LATEST</text>
-<text x="812" y="123" font-size="12.5" class="mono ink" font-weight="600" text-anchor="end">v0.5.9</text>
+<text x="812" y="123" font-size="12.5" class="mono ink" font-weight="600" text-anchor="end">v0.6.0</text>
 </svg>

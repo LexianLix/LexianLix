@@ -37,8 +37,8 @@
 ### Recent Releases
 
 <!-- RELEASES:START -->
+- `2026-11-29` · **Manxia · 漫匣** [`v0.6.0`](https://github.com/LexianLix/manxia/releases/tag/v0.6.0) — 新增独立主页，集中展示继续阅读、最近读过和每日阅读目标。默认底…
 - `2026-11-29` · **Hexu · 禾序** [`v0.7.6`](https://github.com/LexianLix/hexu-updates/releases/tag/v0.7.6) — Android 16 上课胶囊、桌面快捷方式、取件条码窗口亮度…
-- `2026-11-23` · **Manxia · 漫匣** [`v0.5.9`](https://github.com/LexianLix/manxia/releases/tag/v0.5.9) — 缩短从书架和发现页进出详情的过渡，封面连续衔接，支持中途返回和…
 - `2026-11-21` · **Asteria** [`v0.3.0`](https://github.com/LexianLix/asteria/releases/tag/v0.3.0) — 在译文检查中确认并重译有差异的段落或表格单元格
 <!-- RELEASES:END -->
 
