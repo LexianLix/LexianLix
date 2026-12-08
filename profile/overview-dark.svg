@@ -18,14 +18,14 @@
 <text x="24" y="83" font-size="27" class="mono accent" font-weight="700">24</text>
 <text x="24" y="100" font-size="9.5" class="mono faint" font-weight="600" letter-spacing="1.0">STARS EARNED</text>
 <path class="rule" d="M206 56 V101"/>
-<text x="226" y="83" font-size="27" class="mono ink" font-weight="700">226</text>
+<text x="226" y="83" font-size="27" class="mono ink" font-weight="700">228</text>
 <text x="226" y="100" font-size="9.5" class="mono faint" font-weight="600" letter-spacing="1.0">COMMITS · 1Y</text>
 <path class="rule" d="M24 115 H388"/>
 <text x="24" y="141" font-size="15" class="mono ink" font-weight="650">4</text>
 <text x="24" y="156" font-size="9" class="mono faint" font-weight="600" letter-spacing="0.8">PULL REQUESTS</text>
 <text x="154" y="141" font-size="15" class="mono ink" font-weight="650">6</text>
 <text x="154" y="156" font-size="9" class="mono faint" font-weight="600" letter-spacing="0.8">ISSUES OPENED</text>
-<text x="280" y="141" font-size="15" class="mono ink" font-weight="650">19</text>
+<text x="280" y="141" font-size="15" class="mono ink" font-weight="650">20</text>
 <text x="280" y="156" font-size="9" class="mono faint" font-weight="600" letter-spacing="0.8">REPOSITORIES</text>
 <g transform="translate(428 0)">
 <rect class="card" x="0.5" y="0.5" width="411" height="175" rx="12"/>
@@ -34,30 +34,30 @@
 <path class="rule" d="M24 44 H388"/>
 <defs><clipPath id="lang-bar"><rect x="24" y="57" width="364" height="8" rx="4"/></clipPath></defs>
 <rect x="24" y="57" width="364" height="8" rx="4" fill="#1D2025"/>
-<rect x="24.000" y="57" width="145.783" height="8" fill="#00B4AB" clip-path="url(#lang-bar)"/>
+<rect x="24.000" y="57" width="138.244" height="8" fill="#00B4AB" clip-path="url(#lang-bar)"/>
 <rect x="24" y="81.5" width="7.5" height="7.5" rx="2" fill="#00B4AB"/>
 <text x="38" y="89" font-size="12" class="sans ink" font-weight="500">Dart</text>
-<text x="194" y="89" font-size="11.5" class="mono muted" font-weight="500" text-anchor="end">40.1%</text>
-<rect x="169.783" y="57" width="128.342" height="8" fill="#A97BFF" clip-path="url(#lang-bar)"/>
+<text x="194" y="89" font-size="11.5" class="mono muted" font-weight="500" text-anchor="end">38.0%</text>
+<rect x="162.244" y="57" width="129.121" height="8" fill="#A97BFF" clip-path="url(#lang-bar)"/>
 <rect x="24" y="103.5" width="7.5" height="7.5" rx="2" fill="#A97BFF"/>
 <text x="38" y="111" font-size="12" class="sans ink" font-weight="500">Kotlin</text>
-<text x="194" y="111" font-size="11.5" class="mono muted" font-weight="500" text-anchor="end">35.3%</text>
-<rect x="298.125" y="57" width="64.722" height="8" fill="#3572A5" clip-path="url(#lang-bar)"/>
+<text x="194" y="111" font-size="11.5" class="mono muted" font-weight="500" text-anchor="end">35.5%</text>
+<rect x="291.365" y="57" width="65.256" height="8" fill="#3572A5" clip-path="url(#lang-bar)"/>
 <rect x="24" y="125.5" width="7.5" height="7.5" rx="2" fill="#3572A5"/>
 <text x="38" y="133" font-size="12" class="sans ink" font-weight="500">Python</text>
-<text x="194" y="133" font-size="11.5" class="mono muted" font-weight="500" text-anchor="end">17.8%</text>
-<rect x="362.847" y="57" width="21.361" height="8" fill="#f1e05a" clip-path="url(#lang-bar)"/>
+<text x="194" y="133" font-size="11.5" class="mono muted" font-weight="500" text-anchor="end">17.9%</text>
+<rect x="356.621" y="57" width="20.256" height="8" fill="#f1e05a" clip-path="url(#lang-bar)"/>
 <rect x="218" y="81.5" width="7.5" height="7.5" rx="2" fill="#f1e05a"/>
 <text x="232" y="89" font-size="12" class="sans ink" font-weight="500">JavaScript</text>
-<text x="388" y="89" font-size="11.5" class="mono muted" font-weight="500" text-anchor="end">5.9%</text>
-<rect x="384.207" y="57" width="1.471" height="8" fill="#e34c26" clip-path="url(#lang-bar)"/>
-<rect x="218" y="103.5" width="7.5" height="7.5" rx="2" fill="#e34c26"/>
-<text x="232" y="111" font-size="12" class="sans ink" font-weight="500">HTML</text>
-<text x="388" y="111" font-size="11.5" class="mono muted" font-weight="500" text-anchor="end">0.4%</text>
-<rect x="385.678" y="57" width="2.322" height="8" fill="#8E8D88" clip-path="url(#lang-bar)"/>
+<text x="388" y="89" font-size="11.5" class="mono muted" font-weight="500" text-anchor="end">5.6%</text>
+<rect x="376.877" y="57" width="7.033" height="8" fill="#239dad" clip-path="url(#lang-bar)"/>
+<rect x="218" y="103.5" width="7.5" height="7.5" rx="2" fill="#239dad"/>
+<text x="232" y="111" font-size="12" class="sans ink" font-weight="500">Typst</text>
+<text x="388" y="111" font-size="11.5" class="mono muted" font-weight="500" text-anchor="end">1.9%</text>
+<rect x="383.909" y="57" width="4.091" height="8" fill="#8E8D88" clip-path="url(#lang-bar)"/>
 <rect x="218" y="125.5" width="7.5" height="7.5" rx="2" fill="#8E8D88"/>
 <text x="232" y="133" font-size="12" class="sans ink" font-weight="500">Other</text>
-<text x="388" y="133" font-size="11.5" class="mono muted" font-weight="500" text-anchor="end">0.6%</text>
+<text x="388" y="133" font-size="11.5" class="mono muted" font-weight="500" text-anchor="end">1.1%</text>
 <text x="24" y="158" font-size="9.5" class="mono faint" letter-spacing="0.4">Measured by code bytes  ·  Auto-synced daily</text>
 </g>
 </svg>
