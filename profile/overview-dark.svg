@@ -15,10 +15,10 @@
 <text x="24" y="31" font-size="15" class="sans ink" font-weight="650">Activity</text>
 <text x="388" y="30" font-size="9.5" class="mono faint" font-weight="600" text-anchor="end" letter-spacing="1.1">PAST 12 MONTHS</text>
 <path class="rule" d="M24 44 H388"/>
-<text x="24" y="83" font-size="27" class="mono accent" font-weight="700">25</text>
+<text x="24" y="83" font-size="27" class="mono accent" font-weight="700">26</text>
 <text x="24" y="100" font-size="9.5" class="mono faint" font-weight="600" letter-spacing="1.0">STARS EARNED</text>
 <path class="rule" d="M206 56 V101"/>
-<text x="226" y="83" font-size="27" class="mono ink" font-weight="700">238</text>
+<text x="226" y="83" font-size="27" class="mono ink" font-weight="700">242</text>
 <text x="226" y="100" font-size="9.5" class="mono faint" font-weight="600" letter-spacing="1.0">COMMITS · 1Y</text>
 <path class="rule" d="M24 115 H388"/>
 <text x="24" y="141" font-size="15" class="mono ink" font-weight="650">5</text>
@@ -34,27 +34,27 @@
 <path class="rule" d="M24 44 H388"/>
 <defs><clipPath id="lang-bar"><rect x="24" y="57" width="364" height="8" rx="4"/></clipPath></defs>
 <rect x="24" y="57" width="364" height="8" rx="4" fill="#1D2025"/>
-<rect x="24.000" y="57" width="339.935" height="8" fill="#3178c6" clip-path="url(#lang-bar)"/>
+<rect x="24.000" y="57" width="339.570" height="8" fill="#3178c6" clip-path="url(#lang-bar)"/>
 <rect x="24" y="81.5" width="7.5" height="7.5" rx="2" fill="#3178c6"/>
 <text x="38" y="89" font-size="12" class="sans ink" font-weight="500">TypeScript</text>
-<text x="194" y="89" font-size="11.5" class="mono muted" font-weight="500" text-anchor="end">93.4%</text>
-<rect x="363.935" y="57" width="7.253" height="8" fill="#663399" clip-path="url(#lang-bar)"/>
+<text x="194" y="89" font-size="11.5" class="mono muted" font-weight="500" text-anchor="end">93.3%</text>
+<rect x="363.570" y="57" width="7.245" height="8" fill="#663399" clip-path="url(#lang-bar)"/>
 <rect x="24" y="103.5" width="7.5" height="7.5" rx="2" fill="#663399"/>
 <text x="38" y="111" font-size="12" class="sans ink" font-weight="500">CSS</text>
 <text x="194" y="111" font-size="11.5" class="mono muted" font-weight="500" text-anchor="end">2.0%</text>
-<rect x="371.188" y="57" width="3.434" height="8" fill="#00B4AB" clip-path="url(#lang-bar)"/>
+<rect x="370.815" y="57" width="3.645" height="8" fill="#00B4AB" clip-path="url(#lang-bar)"/>
 <rect x="24" y="125.5" width="7.5" height="7.5" rx="2" fill="#00B4AB"/>
 <text x="38" y="133" font-size="12" class="sans ink" font-weight="500">Dart</text>
-<text x="194" y="133" font-size="11.5" class="mono muted" font-weight="500" text-anchor="end">0.9%</text>
-<rect x="374.622" y="57" width="3.207" height="8" fill="#A97BFF" clip-path="url(#lang-bar)"/>
+<text x="194" y="133" font-size="11.5" class="mono muted" font-weight="500" text-anchor="end">1.0%</text>
+<rect x="374.460" y="57" width="3.377" height="8" fill="#A97BFF" clip-path="url(#lang-bar)"/>
 <rect x="218" y="81.5" width="7.5" height="7.5" rx="2" fill="#A97BFF"/>
 <text x="232" y="89" font-size="12" class="sans ink" font-weight="500">Kotlin</text>
 <text x="388" y="89" font-size="11.5" class="mono muted" font-weight="500" text-anchor="end">0.9%</text>
-<rect x="377.829" y="57" width="2.942" height="8" fill="#f1e05a" clip-path="url(#lang-bar)"/>
+<rect x="377.837" y="57" width="2.939" height="8" fill="#f1e05a" clip-path="url(#lang-bar)"/>
 <rect x="218" y="103.5" width="7.5" height="7.5" rx="2" fill="#f1e05a"/>
 <text x="232" y="111" font-size="12" class="sans ink" font-weight="500">JavaScript</text>
 <text x="388" y="111" font-size="11.5" class="mono muted" font-weight="500" text-anchor="end">0.8%</text>
-<rect x="380.771" y="57" width="7.229" height="8" fill="#8E8D88" clip-path="url(#lang-bar)"/>
+<rect x="380.776" y="57" width="7.224" height="8" fill="#8E8D88" clip-path="url(#lang-bar)"/>
 <rect x="218" y="125.5" width="7.5" height="7.5" rx="2" fill="#8E8D88"/>
 <text x="232" y="133" font-size="12" class="sans ink" font-weight="500">Other</text>
 <text x="388" y="133" font-size="11.5" class="mono muted" font-weight="500" text-anchor="end">2.0%</text>
