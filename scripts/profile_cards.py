@@ -63,34 +63,82 @@ FEATURED_PROJECTS = [
         "repo": "manxia",
         "index": "01",
         "title": "Manxia · 漫匣",
-        "tag": "OPEN SOURCE",
+        "tag": "FLAGSHIP READER",
         "pill": "sakura",
-        "line1": "以实体书质感为核心的 Flutter 开源漫画阅读器，",
-        "line2": "支持立体书架、插件源扩展与 WebDAV 同步。",
-        "stack": "Flutter  ·  Dart  ·  Android  ·  MIT",
+        "line1": "120Hz 纯白实体书廊开源漫画阅读器，",
+        "line2": "3D 烫金书脊、AI 竖排翻译、GPU 超分与 OPDS。",
+        "stack": "Flutter · Dart · GLSL · Android · MIT",
         "layout": "featured",
         "icon": "book",
     },
     {
-        "repo": "asteria",
+        "repo": "ondune",
         "index": "02",
-        "title": "Asteria",
-        "tag": "LOCAL-FIRST AI",
+        "title": "Ondune · 音潋",
+        "tag": "NATIVE AUDIO",
         "pill": "slate",
+        "line1": "原生 Android 音乐、播客与听书客户端，",
+        "line2": "Liquid Glass 2.0 AGSL、3D 唱片架与 Media3。",
+        "stack": "Kotlin · Compose · AGSL",
+        "layout": "compact",
+        "icon": "disc",
+    },
+    {
+        "repo": "echora",
+        "index": "03",
+        "title": "Echora · 聆汐",
+        "tag": "ON-DEVICE ML",
+        "pill": "sage",
+        "line1": "降噪耳机端侧声学哨兵与 5s/10s 纯内存回溯，",
+        "line2": "集成 YAMNet 521 与离线 Whisper 语音助手。",
+        "stack": "Kotlin · TFLite · DSP",
+        "layout": "compact",
+        "icon": "wave",
+    },
+    {
+        "repo": "foliora",
+        "index": "04",
+        "title": "Foliora · 阅屿",
+        "tag": "LOCAL-FIRST",
+        "pill": "sage",
+        "line1": "Windows 本地 PDF 精读与个人知识工作台，",
+        "line2": "脑图证据网、双文档对读与 FSRS v5 复习。",
+        "stack": "TypeScript · Electron",
+        "layout": "compact",
+        "icon": "book",
+    },
+    {
+        "repo": "Codara",
+        "index": "05",
+        "title": "Codara · 构川",
+        "tag": "MULTI-AGENT LAB",
+        "pill": "slate",
+        "line1": "基于 Code-OSS 与 Aexus Code 的工程实验室，",
+        "line2": "融合 IDE、ADE 协作与 Worktree 平行实验。",
+        "stack": "TypeScript · Code-OSS",
+        "layout": "compact",
+        "icon": "code",
+    },
+    {
+        "repo": "asteria",
+        "index": "06",
+        "title": "Asteria",
+        "tag": "RESEARCH AI",
+        "pill": "sakura",
         "line1": "本地优先的 AI 论文工作台，集文献发现、",
-        "line2": "PDF 阅读、智能翻译与批注于一体。",
-        "stack": "Python · Desktop",
+        "line2": "双语对照精读、译文质检与批注于一体。",
+        "stack": "Python · FastAPI · Desktop",
         "layout": "compact",
         "icon": "star",
     },
     {
         "repo": "hexu-updates",
-        "index": "03",
+        "index": "07",
         "title": "Hexu · 禾序",
-        "tag": "CAMPUS ASSISTANT",
+        "tag": "CAMPUS APP",
         "pill": "sage",
         "line1": "面向南财学生的校园助手 Android 发布仓，",
-        "line2": "整合课表、校园服务与学习资料。",
+        "line2": "整合课表、校园服务与课程学习资料。",
         "stack": "Flutter · Android",
         "homepage_label": "myhexu.xyz",
         "layout": "compact",
@@ -210,6 +258,31 @@ def project_icon(kind: str, x: int, y: int, stroke_color: str, accent_color: str
             f'<circle cx="14.2" cy="8.2" r="1.4" fill="{accent_color}" stroke="none"/>'
             f"</g>"
         )
+    if kind == "disc":
+        return (
+            f'<g transform="translate({x} {y})" fill="none" stroke="{stroke_color}" '
+            f'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'
+            f'<circle cx="9.5" cy="9.5" r="7.5"/>'
+            f'<circle cx="9.5" cy="9.5" r="2.2" fill="{accent_color}" stroke="none"/>'
+            f"</g>"
+        )
+    if kind == "wave":
+        return (
+            f'<g transform="translate({x} {y})" fill="none" stroke="{stroke_color}" '
+            f'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'
+            f'<path d="M2 9.5h2.5l2-5.2 2.8 10.4 2.4-6.8 1.8 1.6H17"/>'
+            f'<circle cx="15.5" cy="5" r="1.4" fill="{accent_color}" stroke="none"/>'
+            f"</g>"
+        )
+    if kind == "code":
+        return (
+            f'<g transform="translate({x} {y})" fill="none" stroke="{stroke_color}" '
+            f'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'
+            f'<path d="M6.5 5.2L2.5 9.5l4 4.3"/>'
+            f'<path d="M12.5 5.2l4 4.3-4 4.3"/>'
+            f'<path d="M10.8 4L8.2 15" stroke="{accent_color}"/>'
+            f"</g>"
+        )
     if kind == "star":
         return (
             f'<g transform="translate({x} {y})" fill="none" stroke="{stroke_color}" '
@@ -248,7 +321,7 @@ def hero_card(total_stars: int, active_count: int, theme: dict) -> str:
         text_el("ANDROID  ·  LOCAL-FIRST AI", 812, 31, 10.5, "mono muted", "500", "end", "1.0"),
         text_el("Beyond the known.", 28, 72, 31, "serif ink", "700", spacing="-0.4"),
         text_el(
-            "专注于实体质感 Android 应用与本地优先 AI 工具，当前持续维护漫匣、Asteria 与禾序。",
+            "专注于 120Hz 实体质感移动应用、本地优先桌面工作台与多智能体工程工具。",
             28,
             99,
             13.8,
@@ -256,7 +329,7 @@ def hero_card(total_stars: int, active_count: int, theme: dict) -> str:
         ),
         f'<path class="rule" d="M28 119 H812"/>',
         text_el("FOCUS", 28, 140, 10, "mono faint", "600", spacing="1.2"),
-        text_el("Flutter / Dart   ·   Python   ·   Android   ·   Desktop", 84, 140, 11.5, "mono muted"),
+        text_el("Flutter · Kotlin / Compose · TypeScript / Electron · Python · Java", 84, 140, 11.2, "mono muted"),
         text_el(
             f"{active_count} FEATURED PROJECTS  ·  {total_stars:,} STARS",
             812,
