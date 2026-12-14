@@ -59,10 +59,9 @@
 ### Recent Releases
 
 <!-- RELEASES:START -->
-- `2026-12-14` · **Manxia · 漫匣** [`v0.9.0`](https://github.com/LexianLix/manxia/releases/tag/v0.9.0) — 旗舰功能大升级：条漫 1:1 竖排翻译、分镜聚焦、高光分享卡、Wi-Fi 传书与 OPDS
-- `2026-12-11` · **Ondune · 音潋** [`v0.11.0-beta.1`](https://github.com/LexianLix/ondune/releases/tag/v0.11.0-beta.1) — Editorial Hero、三频道色域世界、双模式播放器、3D Cover Flow 与 ScreenBench 动效
-- `2026-12-06` · **Echora · 聆汐** [`v0.4.0`](https://github.com/LexianLix/echora/releases/tag/v0.4.0) — 纯白苹果 Liquid Glass、自动启停、5s/10s 纯内存回溯与按需离线 Whisper 语音包
-- `2026-11-29` · **Hexu · 禾序** [`v0.7.6`](https://github.com/LexianLix/hexu-updates/releases/tag/v0.7.6) — Android 16 上课胶囊、桌面快捷方式、取件条码窗口亮度恢复
+- `2026-12-14` · **Manxia · 漫匣** [`v0.9.0`](https://github.com/LexianLix/manxia/releases/tag/v0.9.0) — 单图 1:1 原图坐标锁定（全面打通连续条漫）：译文气泡直接绑…
+- `2026-12-06` · **Echora · 聆汐** [`v0.4.0`](https://github.com/LexianLix/echora/releases/tag/v0.4.0) — Full Changelog: https://github.…
+- `2026-11-29` · **Hexu · 禾序** [`v0.7.6`](https://github.com/LexianLix/hexu-updates/releases/tag/v0.7.6) — Android 16 上课胶囊、桌面快捷方式、取件条码窗口亮度…
 - `2026-11-21` · **Asteria** [`v0.3.0`](https://github.com/LexianLix/asteria/releases/tag/v0.3.0) — 在译文检查中确认并重译有差异的段落或表格单元格
 <!-- RELEASES:END -->
 
