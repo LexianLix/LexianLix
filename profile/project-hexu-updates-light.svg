@@ -22,5 +22,5 @@
 <text x="24" y="117" font-size="13.5" class="sans muted">整合课表、校园服务与课程学习资料。</text>
 <path class="rule" d="M24 139 H388"/>
 <text x="24" y="160" font-size="11.5" class="mono faint">Flutter · Android</text>
-<text x="388" y="160" font-size="11.5" class="mono muted" font-weight="600" text-anchor="end">v0.7.6  ·  myhexu.xyz</text>
+<text x="388" y="160" font-size="11.5" class="mono muted" font-weight="600" text-anchor="end">—  ·  myhexu.xyz</text>
 </svg>

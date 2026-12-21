@@ -22,5 +22,5 @@
 <text x="24" y="117" font-size="13.5" class="sans muted">脑图证据网、双文档对读与 FSRS v5 复习。</text>
 <path class="rule" d="M24 139 H388"/>
 <text x="24" y="160" font-size="11.5" class="mono faint">TypeScript · Electron</text>
-<text x="388" y="160" font-size="11.5" class="mono muted" font-weight="600" text-anchor="end">—  ·  ★ 1</text>
+<text x="388" y="160" font-size="11.5" class="mono muted" font-weight="600" text-anchor="end">—</text>
 </svg>

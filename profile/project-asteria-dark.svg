@@ -22,5 +22,5 @@
 <text x="24" y="117" font-size="13.5" class="sans muted">双语对照精读、译文质检与批注于一体。</text>
 <path class="rule" d="M24 139 H388"/>
 <text x="24" y="160" font-size="11.5" class="mono faint">Python · FastAPI · Desktop</text>
-<text x="388" y="160" font-size="11.5" class="mono muted" font-weight="600" text-anchor="end">v0.3.0  ·  ★ 1</text>
+<text x="388" y="160" font-size="11.5" class="mono muted" font-weight="600" text-anchor="end">—</text>
 </svg>
