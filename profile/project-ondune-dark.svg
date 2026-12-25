@@ -22,5 +22,5 @@
 <text x="24" y="117" font-size="13.5" class="sans muted">Liquid Glass 2.0 AGSL、3D 唱片架与 Media3。</text>
 <path class="rule" d="M24 139 H388"/>
 <text x="24" y="160" font-size="11.5" class="mono faint">Kotlin · Compose · AGSL</text>
-<text x="388" y="160" font-size="11.5" class="mono muted" font-weight="600" text-anchor="end">v1.1.0  ·  ★ 2</text>
+<text x="388" y="160" font-size="11.5" class="mono muted" font-weight="600" text-anchor="end">v1.2.0  ·  ★ 2</text>
 </svg>

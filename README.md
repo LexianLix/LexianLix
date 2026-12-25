@@ -59,8 +59,8 @@
 ### Recent Releases
 
 <!-- RELEASES:START -->
-- `2026-12-23` · **Manxia · 漫匣** [`v1.0.0`](https://github.com/LexianLix/manxia/releases/tag/v1.0.0) — 每本书专属人名与术语词典：按作品维度维护 原文 → 固定译名…
-- `2026-12-23` · **Ondune · 音潋** [`v1.1.0`](https://github.com/LexianLix/ondune/releases/tag/v1.1.0) — Full Changelog: https://github.…
+- `2026-12-25` · **Manxia · 漫匣** [`v1.1.0`](https://github.com/LexianLix/manxia/releases/tag/v1.1.0) — 全局 3D 景深转场与丝滑物理动效：
+- `2026-12-25` · **Ondune · 音潋** [`v1.2.0`](https://github.com/LexianLix/ondune/releases/tag/v1.2.0) — Full Changelog: https://github.…
 <!-- RELEASES:END -->
 
 <p align="right">
