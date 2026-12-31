@@ -22,5 +22,5 @@
 <text x="24" y="116" font-size="13.4" class="sans muted">POSIX Shell、AppContainer 沙箱、ConPTY 与 MCP。</text>
 <path class="rule" d="M24 137 H388"/>
 <text x="24" y="157" font-size="11.2" class="mono faint">Rust · Windows · MCP</text>
-<text x="388" y="157" font-size="11.2" class="mono ink" font-weight="600" text-anchor="end">★ 1</text>
+<text x="388" y="157" font-size="11.2" class="mono ink" font-weight="600" text-anchor="end">v0.4.0  ·  ★ 1</text>
 </svg>
