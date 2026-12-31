@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="144" viewBox="0 0 840 144" role="img" aria-label="BiliKino · 哔哩映社">
+<title>BiliKino · 哔哩映社</title>
+<style>
+  .sans { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+  .serif { font-family: Georgia, "Songti SC", "STSong", "Noto Serif CJK SC", "Times New Roman", serif; }
+  .mono { font-family: ui-monospace, "SF Mono", "Cascadia Mono", "Consolas", monospace; }
+  .card { fill: #0D0E10; stroke: #26282E; stroke-width: 1; }
+  .rule { stroke: #1F2127; stroke-width: 1; }
+  .ink { fill: #F5F5F7; }
+  .muted { fill: #A1A1AA; }
+  .faint { fill: #6E6E77; }
+  .accent { fill: #FFFFFF; }
+</style>
+<rect class="card" x="0.5" y="0.5" width="839" height="143" rx="12"/>
+<text x="28" y="37" font-size="11" class="mono faint" font-weight="600" letter-spacing="0.8">02</text>
+<g transform="translate(52 22)" fill="none" stroke="#F5F5F7" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M6.4 2.5L9.2 5.2M13.6 2.5L10.8 5.2"/><rect x="2.2" y="5.2" width="15.6" height="11.6" rx="3"/><path d="M6.8 9.2V12.8"/><path d="M10.4 9.1L13.8 11L10.4 12.9Z" fill="#FFFFFF" stroke="none"/></g>
+<text x="82" y="38" font-size="19" class="sans ink" font-weight="650">BiliKino · 哔哩映社</text>
+<rect x="280.8" y="20" width="121" height="21" rx="10.5" fill="#F4F4F5"/>
+<text x="341.3" y="33.8" font-size="9.2" font-weight="600" letter-spacing="0.8" text-anchor="middle" class="mono" fill="#09090B">WINDOWS CLIENT</text>
+<text x="28" y="72" font-size="13.8" class="sans muted">Rust + Tauri v2 原生 Windows 哔哩哔哩第三方桌面客户端，</text>
+<text x="28" y="94" font-size="13.8" class="sans muted">无广告防 PCDN、165Hz 弹幕引擎、多轨字幕与多屏直播影院。</text>
+<text x="28" y="124" font-size="11.2" class="mono faint">Rust · Tauri v2 · TypeScript · React</text>
+<path class="rule" d="M612 22 V122"/>
+<text x="812" y="36" font-size="15.5" class="sans muted" font-weight="500" text-anchor="end">↗</text>
+<text x="636" y="43" font-size="9.5" class="mono faint" font-weight="600" letter-spacing="1.1">STARS</text>
+<text x="636" y="75" font-size="26" class="mono ink" font-weight="700">9</text>
+<text x="726" y="43" font-size="9.5" class="mono faint" font-weight="600" letter-spacing="1.1">FORKS</text>
+<text x="726" y="75" font-size="26" class="mono muted" font-weight="700">0</text>
+<path class="rule" d="M636 94 H812"/>
+<text x="636" y="120" font-size="9.5" class="mono faint" font-weight="600" letter-spacing="1.1">LATEST</text>
+<text x="812" y="120" font-size="12.2" class="mono ink" font-weight="600" text-anchor="end">v1.4.1</text>
+</svg>

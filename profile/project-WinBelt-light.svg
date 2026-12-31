@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="412" height="176" viewBox="0 0 412 176" role="img" aria-label="WinBelt">
+<title>WinBelt</title>
+<style>
+  .sans { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+  .serif { font-family: Georgia, "Songti SC", "STSong", "Noto Serif CJK SC", "Times New Roman", serif; }
+  .mono { font-family: ui-monospace, "SF Mono", "Cascadia Mono", "Consolas", monospace; }
+  .card { fill: #FFFFFF; stroke: #E4E4E7; stroke-width: 1; }
+  .rule { stroke: #ECECEF; stroke-width: 1; }
+  .ink { fill: #09090B; }
+  .muted { fill: #52525B; }
+  .faint { fill: #8A8A93; }
+  .accent { fill: #09090B; }
+</style>
+<rect class="card" x="0.5" y="0.5" width="411" height="175" rx="12"/>
+<text x="24" y="34" font-size="11" class="mono faint" font-weight="600" letter-spacing="0.8">04</text>
+<g transform="translate(46 20)" fill="none" stroke="#09090B" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="16" height="13.5" rx="2.5"/><path d="M5.6 7.4L8.4 9.8L5.6 12.2"/><path d="M10.4 12.2H14.2"/></g>
+<text x="74" y="35" font-size="18" class="sans ink" font-weight="650">WinBelt</text>
+<text x="388" y="34" font-size="15" class="sans muted" font-weight="500" text-anchor="end">↗</text>
+<rect x="24.0" y="49" width="114" height="21" rx="10.5" fill="#F4F4F5" stroke="#E4E4E7" stroke-width="1"/>
+<text x="81.0" y="62.8" font-size="9.2" font-weight="600" letter-spacing="0.8" text-anchor="middle" class="mono" fill="#27272A">AGENT RUNTIME</text>
+<text x="24" y="94" font-size="13.4" class="sans muted">面向 AI Agent 的原生 Windows 执行运行时，</text>
+<text x="24" y="116" font-size="13.4" class="sans muted">POSIX Shell、AppContainer 沙箱、ConPTY 与 MCP。</text>
+<path class="rule" d="M24 137 H388"/>
+<text x="24" y="157" font-size="11.2" class="mono faint">Rust · Windows · MCP</text>
+<text x="388" y="157" font-size="11.2" class="mono ink" font-weight="600" text-anchor="end">★ 1</text>
+</svg>
