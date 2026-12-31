@@ -15,10 +15,10 @@
 <text x="24" y="31" font-size="15" class="sans ink" font-weight="650">Activity</text>
 <text x="388" y="30" font-size="9.5" class="mono faint" font-weight="600" text-anchor="end" letter-spacing="1.1">PAST 12 MONTHS</text>
 <path class="rule" d="M24 44 H388"/>
-<text x="24" y="83" font-size="27" class="mono accent" font-weight="700">53</text>
+<text x="24" y="83" font-size="27" class="mono accent" font-weight="700">56</text>
 <text x="24" y="100" font-size="9.5" class="mono faint" font-weight="600" letter-spacing="1.0">STARS EARNED</text>
 <path class="rule" d="M206 56 V101"/>
-<text x="226" y="83" font-size="27" class="mono ink" font-weight="700">226</text>
+<text x="226" y="83" font-size="27" class="mono ink" font-weight="700">228</text>
 <text x="226" y="100" font-size="9.5" class="mono faint" font-weight="600" letter-spacing="1.0">COMMITS · 1Y</text>
 <path class="rule" d="M24 115 H388"/>
 <text x="24" y="141" font-size="15" class="mono ink" font-weight="650">22</text>
@@ -34,27 +34,27 @@
 <path class="rule" d="M24 44 H388"/>
 <defs><clipPath id="lang-bar"><rect x="24" y="57" width="364" height="8" rx="4"/></clipPath></defs>
 <rect x="24" y="57" width="364" height="8" rx="4" fill="#F3F2EE"/>
-<rect x="24.000" y="57" width="134.735" height="8" fill="#00B4AB" clip-path="url(#lang-bar)"/>
+<rect x="24.000" y="57" width="131.974" height="8" fill="#00B4AB" clip-path="url(#lang-bar)"/>
 <rect x="24" y="81.5" width="7.5" height="7.5" rx="2" fill="#00B4AB"/>
 <text x="38" y="89" font-size="12" class="sans ink" font-weight="500">Dart</text>
-<text x="194" y="89" font-size="11.5" class="mono muted" font-weight="500" text-anchor="end">37.0%</text>
-<rect x="158.735" y="57" width="103.996" height="8" fill="#A97BFF" clip-path="url(#lang-bar)"/>
+<text x="194" y="89" font-size="11.5" class="mono muted" font-weight="500" text-anchor="end">36.3%</text>
+<rect x="155.974" y="57" width="101.865" height="8" fill="#A97BFF" clip-path="url(#lang-bar)"/>
 <rect x="24" y="103.5" width="7.5" height="7.5" rx="2" fill="#A97BFF"/>
 <text x="38" y="111" font-size="12" class="sans ink" font-weight="500">Kotlin</text>
-<text x="194" y="111" font-size="11.5" class="mono muted" font-weight="500" text-anchor="end">28.6%</text>
-<rect x="262.730" y="57" width="59.544" height="8" fill="#3178c6" clip-path="url(#lang-bar)"/>
+<text x="194" y="111" font-size="11.5" class="mono muted" font-weight="500" text-anchor="end">28.0%</text>
+<rect x="257.839" y="57" width="63.546" height="8" fill="#3178c6" clip-path="url(#lang-bar)"/>
 <rect x="24" y="125.5" width="7.5" height="7.5" rx="2" fill="#3178c6"/>
 <text x="38" y="133" font-size="12" class="sans ink" font-weight="500">TypeScript</text>
-<text x="194" y="133" font-size="11.5" class="mono muted" font-weight="500" text-anchor="end">16.4%</text>
-<rect x="322.274" y="57" width="55.337" height="8" fill="#dea584" clip-path="url(#lang-bar)"/>
+<text x="194" y="133" font-size="11.5" class="mono muted" font-weight="500" text-anchor="end">17.5%</text>
+<rect x="321.384" y="57" width="56.426" height="8" fill="#dea584" clip-path="url(#lang-bar)"/>
 <rect x="218" y="81.5" width="7.5" height="7.5" rx="2" fill="#dea584"/>
 <text x="232" y="89" font-size="12" class="sans ink" font-weight="500">Rust</text>
-<text x="388" y="89" font-size="11.5" class="mono muted" font-weight="500" text-anchor="end">15.2%</text>
-<rect x="377.612" y="57" width="3.770" height="8" fill="#3572A5" clip-path="url(#lang-bar)"/>
+<text x="388" y="89" font-size="11.5" class="mono muted" font-weight="500" text-anchor="end">15.5%</text>
+<rect x="377.811" y="57" width="3.693" height="8" fill="#3572A5" clip-path="url(#lang-bar)"/>
 <rect x="218" y="103.5" width="7.5" height="7.5" rx="2" fill="#3572A5"/>
 <text x="232" y="111" font-size="12" class="sans ink" font-weight="500">Python</text>
 <text x="388" y="111" font-size="11.5" class="mono muted" font-weight="500" text-anchor="end">1.0%</text>
-<rect x="381.382" y="57" width="6.618" height="8" fill="#8E8D88" clip-path="url(#lang-bar)"/>
+<rect x="381.504" y="57" width="6.496" height="8" fill="#8E8D88" clip-path="url(#lang-bar)"/>
 <rect x="218" y="125.5" width="7.5" height="7.5" rx="2" fill="#8E8D88"/>
 <text x="232" y="133" font-size="12" class="sans ink" font-weight="500">Other</text>
 <text x="388" y="133" font-size="11.5" class="mono muted" font-weight="500" text-anchor="end">1.8%</text>
