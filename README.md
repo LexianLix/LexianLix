@@ -47,7 +47,7 @@
 ### Recent Releases
 
 <!-- RELEASES:START -->
-- `2026-12-31` · **BiliKino · 哔哩映社** [`v1.4.1`](https://github.com/LexianLix/BiliKino/releases/tag/v1.4.1) — 应用内无感覆盖升级 · 桌面图标自动刷新 · 直播弹幕自动重连与多项稳定修复
+- `2027-01-02` · **BiliKino · 哔哩映社** [`v1.5.0`](https://github.com/LexianLix/BiliKino/releases/tag/v1.5.0) — 无痕幽灵观影、防 AI 提纯引擎、收藏夹防失效捞尸与三层光学液态玻璃
 - `2026-12-25` · **Manxia · 漫匣** [`v1.1.0`](https://github.com/LexianLix/manxia/releases/tag/v1.1.0) — 丝滑 120Hz 动效 × 分镜引擎 2.0
 - `2026-12-25` · **Ondune · 音潋** [`v1.2.0`](https://github.com/LexianLix/ondune/releases/tag/v1.2.0) — 查看完整版本说明与安装包
 - `2026-12-20` · **WinBelt** [`v0.4.0`](https://github.com/LexianLix/WinBelt/releases/tag/v0.4.0) — 查看完整版本说明与安装包

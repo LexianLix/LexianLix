@@ -27,5 +27,5 @@
 <path class="rule" d="M28 94 H812"/>
 <text x="28" y="116" font-size="10" class="mono faint" font-weight="600" letter-spacing="1.2">STACK</text>
 <text x="82" y="116" font-size="11.2" class="mono muted">Rust · Tauri · Flutter · Kotlin · TypeScript</text>
-<text x="812" y="116" font-size="10.5" class="mono ink" font-weight="600" text-anchor="end" letter-spacing="0.8">4 OPEN SOURCE  ·  56 STARS</text>
+<text x="812" y="116" font-size="10.5" class="mono ink" font-weight="600" text-anchor="end" letter-spacing="0.8">4 OPEN SOURCE  ·  60 STARS</text>
 </svg>

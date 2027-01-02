@@ -23,7 +23,7 @@
 <path class="rule" d="M612 22 V122"/>
 <text x="812" y="36" font-size="15.5" class="sans muted" font-weight="500" text-anchor="end">↗</text>
 <text x="636" y="43" font-size="9.5" class="mono faint" font-weight="600" letter-spacing="1.1">STARS</text>
-<text x="636" y="75" font-size="26" class="mono ink" font-weight="700">44</text>
+<text x="636" y="75" font-size="26" class="mono ink" font-weight="700">48</text>
 <text x="726" y="43" font-size="9.5" class="mono faint" font-weight="600" letter-spacing="1.1">FORKS</text>
 <text x="726" y="75" font-size="26" class="mono muted" font-weight="700">2</text>
 <path class="rule" d="M636 94 H812"/>
